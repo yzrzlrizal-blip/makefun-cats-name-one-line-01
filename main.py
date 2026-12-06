@@ -6,6 +6,7 @@ Pure standard library, no network, deterministic.
 """
 
 import os
+import sys
 
 
 def main() -> None:
@@ -16,6 +17,15 @@ def main() -> None:
         "licked the bowl clean, then fell asleep curled inside it like it "
         "was her throne."
     )
+    if not line.strip():
+        print("error: line is blank", file=sys.stderr)
+        raise SystemExit(1)
+    if "\n" in line or "\r" in line:
+        print("error: line must be a single line", file=sys.stderr)
+        raise SystemExit(1)
+    if not 1 <= len(line) <= 280:
+        print(f"error: line must be 1-280 characters, got {len(line)}", file=sys.stderr)
+        raise SystemExit(1)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(line + "\n")
 
